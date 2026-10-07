@@ -7,6 +7,8 @@ import { coinspectUpstreamCommit } from '@/data/coinspect/upstream-commit'
 import { allWallets } from '@/data/wallets'
 import { getRepositoryRoot } from '@/utils/codebase'
 
+import { coinspectClassificationReport } from '../deploy/coinspect/check-classification'
+
 /**
  * Coinspect `walletMakerUID`s that Walletbeat does not track.
  * When Coinspect adds a wallet, either set `coinspectId` on the matching
@@ -202,5 +204,17 @@ describe('coinspect upstream pin', () => {
 			coinspectUpstreamCommit,
 			`${UPSTREAM_COMMIT_FILE} must export a full 40-character SHA-1`,
 		).toMatch(FULL_SHA1)
+	})
+})
+
+describe('coinspect check classification', () => {
+	it('classifies every vendored check id and leaves no stale rows', () => {
+		const report = coinspectClassificationReport()
+
+		expect(report.unclassified).toEqual([])
+		expect(report.stale).toEqual([])
+		expect(report.mappedWithoutDefinition).toEqual([])
+		expect(report.unhandledScores).toEqual([])
+		expect(report.emptySkipReasons).toEqual([])
 	})
 })
