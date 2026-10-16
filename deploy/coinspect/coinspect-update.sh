@@ -13,7 +13,6 @@ if ! hash rsync; then
 	echo 'rsync not installed.' >&2
 	exit 1
 fi
-
 UPSTREAM_REPO='https://github.com/coinspect/wallet-security-ranking'
 UPSTREAM_REF='main'
 LOCAL_COMMIT_FILE='data/coinspect/upstream-commit.ts'

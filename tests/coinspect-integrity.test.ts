@@ -8,6 +8,7 @@ import { allWallets } from '@/data/wallets'
 import { getRepositoryRoot } from '@/utils/codebase'
 
 import { coinspectClassificationReport } from '../deploy/coinspect/check-classification'
+import { coinspectAudit } from '../deploy/coinspect/coinspect-audit'
 
 /**
  * Coinspect `walletMakerUID`s that Walletbeat does not track.
@@ -216,5 +217,20 @@ describe('coinspect check classification', () => {
 		expect(report.mappedWithoutDefinition).toEqual([])
 		expect(report.unhandledScores).toEqual([])
 		expect(report.emptySkipReasons).toEqual([])
+	})
+})
+
+describe('coinspect import', () => {
+	const audit = coinspectAudit()
+
+	// Coinspect has a value for a field that is still null: wire the field to
+	// its helper in `@/schema/coinspect`, passing that variant's reports.
+	it('fills every gap that Coinspect has a value for', () => {
+		expect(audit.unusedValues).toEqual([])
+	})
+
+	// A helper was passed reports from the wrong wallet or the wrong variant.
+	it('wires Coinspect helpers to the matching wallet and variant reports', () => {
+		expect(audit.wrongReports).toEqual([])
 	})
 })
