@@ -1,5 +1,9 @@
+import trustWalletAndroidCoinspect from '@/data/coinspect/current-reports/trust-wallet-android/trust-wallet-android.json'
+import trustWalletBrowserCoinspect from '@/data/coinspect/current-reports/trust-wallet-browser/trust-wallet-browser.json'
+import trustWalletIosCoinspect from '@/data/coinspect/current-reports/trust-wallet-ios/trust-wallet-ios.json'
 import { minimalsm } from '@/data/contributors/minimalsm'
 import type { SoftwareWallet } from '@/data/software-wallets'
+import { coinspectScamUrlWarning } from '@/schema/coinspect'
 import { WalletProfile } from '@/schema/features/profile'
 import {
 	BugBountyPlatform,
@@ -276,7 +280,23 @@ export const trustWallet: SoftwareWallet = {
 			},
 			passkeyVerification: null,
 			publicSecurityAudits: securityAudits,
-			scamAlerts: null,
+			scamAlerts: {
+				[Variant.BROWSER]: {
+					contractTransactionWarning: null,
+					scamUrlWarning: coinspectScamUrlWarning([trustWalletBrowserCoinspect]),
+					sendTransactionWarning: null,
+					unlimitedApprovalWarning: null,
+				},
+				[Variant.MOBILE]: {
+					contractTransactionWarning: null,
+					scamUrlWarning: coinspectScamUrlWarning([
+						trustWalletAndroidCoinspect,
+						trustWalletIosCoinspect,
+					]),
+					sendTransactionWarning: null,
+					unlimitedApprovalWarning: null,
+				},
+			},
 			securityBestPractices: {
 				browser: {
 					ref: [
